@@ -85,8 +85,23 @@ local getTarget = function()
         local char = player.Character;
         if not char or char:FindFirstChildOfClass("ForceField") or (char:FindFirstChild("Humanoid") and char.Humanoid.Health <= 0) then continue; end;
 
-        local tPart: BasePart = char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart or char:FindFirstChild("Head");
+        local tPart = getRandomTargetPart(char)
         if not tPart then continue; end;
+
+       local function getRandomTargetPart(char)
+    local head = char:FindFirstChild("Head")
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+
+    if head and hrp then
+        if math.random(1, 100) <= 40 then
+            return head -- 40% Head
+        else
+            return hrp -- 60% HRP
+        end
+    end
+
+    return hrp or head
+end
 
         local pos, onScreen = cam:WorldToViewportPoint(tPart.Position);
         if not onScreen then continue; end;
